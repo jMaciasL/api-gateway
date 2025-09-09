@@ -1,0 +1,21 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: demo-service
+          uri: ${demo.service.url}
+          predicates:
+            - Path=/tasks/**
+        - id: notifications-service
+          uri: ${notifications.service.url}
+          predicates:
+            - Path=/notifications/**
+  security:
+      enabled: false
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+
+
+
