@@ -6,19 +6,25 @@ spring:
     name: api-gateway
   cloud:
     gateway:
-      routes:
-        - id: demo-service
-          uri: lb://demo-service
-          predicates:
-            - Path=/tasks/**
-        - id: notifications-service
-          uri: lb://notifications-service
-          predicates:
-            - Path=/notifications/**
-      discovery:
-        locator:
-            enabled: true
-            lower-case-service-id: true
+      server:
+        webflux:
+          routes:
+            - id: demo-service
+              uri: lb://demo-service
+              predicates:
+                - Path=/tasks/**
+            - id: notifications-service
+              uri: lb://notifications-service
+              predicates:
+                - Path=/notifications/**
+            - id: user-service
+              uri: lb://user-service
+              predicates:
+                - Path=/users/**
+          discovery:
+            locator:
+                enabled: true
+                lower-case-service-id: true
 
 eureka:
   client:
